@@ -1,0 +1,15 @@
+=== Example 1: throw 42 (int) ===
+  catch (const std::exception&) did NOT catch it;
+  catch (...) caught an exception of unknown type (no what(), no data)
+=== Example 2: throw std::string ===
+  catch (const std::exception&) did NOT catch it;
+  catch (...) caught an exception of unknown type (no what(), no data)
+=== Example 3: throw std::invalid_argument ===
+  catch (const std::exception&): Duplicate abscissa in node set
+=== Example 4: specific handlers for primitive types ===
+  catch (int): code = 42 (meaning is unknown to caller)
+  catch (const std::string&): Duplicate abscissa in node set
+=== Example 5: throw ex; (object slicing) ===
+  caught only base std::exception - type information lost
+=== Example 6: throw; (correct rethrow) ===
+  caught std::out_of_range: x is outside the node interval

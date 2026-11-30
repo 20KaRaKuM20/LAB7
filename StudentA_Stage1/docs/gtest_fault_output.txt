@@ -1,0 +1,153 @@
+Running main() from /tmp/googletest/googletest/src/gtest_main.cc
+[==========] Running 41 tests from 8 test suites.
+[----------] Global test environment set-up.
+[----------] 7 tests from LibraryFunctions
+[ RUN      ] LibraryFunctions.LagrangeReproducesQuadraticExactly
+[       OK ] LibraryFunctions.LagrangeReproducesQuadraticExactly (0 ms)
+[ RUN      ] LibraryFunctions.LagrangeSupportsExtrapolation
+[       OK ] LibraryFunctions.LagrangeSupportsExtrapolation (0 ms)
+[ RUN      ] LibraryFunctions.LagrangeSingleNodeIsConstant
+[       OK ] LibraryFunctions.LagrangeSingleNodeIsConstant (0 ms)
+[ RUN      ] LibraryFunctions.LinearInterpolationBetweenNodes
+[       OK ] LibraryFunctions.LinearInterpolationBetweenNodes (0 ms)
+[ RUN      ] LibraryFunctions.LinearInterpolationOfSineHasSmallError
+[       OK ] LibraryFunctions.LinearInterpolationOfSineHasSmallError (0 ms)
+[ RUN      ] LibraryFunctions.BatchInterpolateFillsOutput
+[       OK ] LibraryFunctions.BatchInterpolateFillsOutput (0 ms)
+[ RUN      ] LibraryFunctions.InterpolationErrorIsAbsoluteDifference
+[       OK ] LibraryFunctions.InterpolationErrorIsAbsoluteDifference (0 ms)
+[----------] 7 tests from LibraryFunctions (0 ms total)
+
+[----------] 3 tests from InterpolationTaskTest
+[ RUN      ] InterpolationTaskTest.ConstructorSortsNodesByX
+[       OK ] InterpolationTaskTest.ConstructorSortsNodesByX (0 ms)
+[ RUN      ] InterpolationTaskTest.EvaluateBothModes
+[       OK ] InterpolationTaskTest.EvaluateBothModes (0 ms)
+[ RUN      ] InterpolationTaskTest.ModifiersWorkOnSuccess
+[       OK ] InterpolationTaskTest.ModifiersWorkOnSuccess (0 ms)
+[----------] 3 tests from InterpolationTaskTest (0 ms total)
+
+[----------] 9 tests from ErrorScenarios
+[ RUN      ] ErrorScenarios.EmptyNodeSet
+[       OK ] ErrorScenarios.EmptyNodeSet (0 ms)
+[ RUN      ] ErrorScenarios.DuplicateAbscissas
+[       OK ] ErrorScenarios.DuplicateAbscissas (0 ms)
+[ RUN      ] ErrorScenarios.NonFiniteNodeValues
+[       OK ] ErrorScenarios.NonFiniteNodeValues (0 ms)
+[ RUN      ] ErrorScenarios.ExtrapolationNotSupportedByLinear
+[       OK ] ErrorScenarios.ExtrapolationNotSupportedByLinear (0 ms)
+[ RUN      ] ErrorScenarios.InvalidNodeCount
+[       OK ] ErrorScenarios.InvalidNodeCount (0 ms)
+[ RUN      ] ErrorScenarios.NonFiniteQueryPoint
+[       OK ] ErrorScenarios.NonFiniteQueryPoint (0 ms)
+[ RUN      ] ErrorScenarios.ResultOverflow
+[       OK ] ErrorScenarios.ResultOverflow (0 ms)
+[ RUN      ] ErrorScenarios.NodeIndexOutOfRange
+[       OK ] ErrorScenarios.NodeIndexOutOfRange (0 ms)
+[ RUN      ] ErrorScenarios.InvalidArgumentsInBatchApi
+[       OK ] ErrorScenarios.InvalidArgumentsInBatchApi (0 ms)
+[----------] 9 tests from ErrorScenarios (0 ms total)
+
+[----------] 3 tests from ExceptionDiagnostics
+[ RUN      ] ExceptionDiagnostics.InvalidNodeValueCarriesParameterIndexValue
+[       OK ] ExceptionDiagnostics.InvalidNodeValueCarriesParameterIndexValue (0 ms)
+[ RUN      ] ExceptionDiagnostics.DuplicateCarriesIndices
+[       OK ] ExceptionDiagnostics.DuplicateCarriesIndices (0 ms)
+[ RUN      ] ExceptionDiagnostics.NodeCountCarriesLimits
+[       OK ] ExceptionDiagnostics.NodeCountCarriesLimits (0 ms)
+[----------] 3 tests from ExceptionDiagnostics (0 ms total)
+
+[----------] 6 tests from BoundaryValues
+[ RUN      ] BoundaryValues.LinearAtExactEndpointsAndNodes
+[       OK ] BoundaryValues.LinearAtExactEndpointsAndNodes (0 ms)
+[ RUN      ] BoundaryValues.MinimalNodeCountIsAccepted
+[       OK ] BoundaryValues.MinimalNodeCountIsAccepted (0 ms)
+[ RUN      ] BoundaryValues.MaximalNodeCount
+[       OK ] BoundaryValues.MaximalNodeCount (0 ms)
+[ RUN      ] BoundaryValues.LagrangeNodeLimit
+[       OK ] BoundaryValues.LagrangeNodeLimit (0 ms)
+[ RUN      ] BoundaryValues.DuplicateToleranceThreshold
+[       OK ] BoundaryValues.DuplicateToleranceThreshold (0 ms)
+[ RUN      ] BoundaryValues.LargeButFiniteValuesAreAccepted
+[       OK ] BoundaryValues.LargeButFiniteValuesAreAccepted (0 ms)
+[----------] 6 tests from BoundaryValues (0 ms total)
+
+[----------] 5 tests from Invariants
+[ RUN      ] Invariants.HoldAfterConstructionAndEveryModification
+[       OK ] Invariants.HoldAfterConstructionAndEveryModification (0 ms)
+[ RUN      ] Invariants.CannotRemoveBelowMinimum
+[       OK ] Invariants.CannotRemoveBelowMinimum (0 ms)
+[ RUN      ] Invariants.CopyIsIndependent
+[       OK ] Invariants.CopyIsIndependent (0 ms)
+[ RUN      ] Invariants.MovedFromObjectStaysValid
+[       OK ] Invariants.MovedFromObjectStaysValid (0 ms)
+[ RUN      ] Invariants.NoexceptSpecifications
+[       OK ] Invariants.NoexceptSpecifications (0 ms)
+[----------] 5 tests from Invariants (0 ms total)
+
+[----------] 7 tests from StrongGuarantee
+[ RUN      ] StrongGuarantee.ReplaceNodesWithDuplicateKeepsState
+Tests/InterpolationTests.cpp:38: Failure
+Expected equality of these values:
+  t.size()
+    Which is: 5
+  s.xs.size()
+    Which is: 4
+
+[  FAILED  ] StrongGuarantee.ReplaceNodesWithDuplicateKeepsState (0 ms)
+[ RUN      ] StrongGuarantee.ReplaceNodesWithNaNKeepsState
+Tests/InterpolationTests.cpp:38: Failure
+Expected equality of these values:
+  t.size()
+    Which is: 3
+  s.xs.size()
+    Which is: 4
+
+[  FAILED  ] StrongGuarantee.ReplaceNodesWithNaNKeepsState (0 ms)
+[ RUN      ] StrongGuarantee.ReplaceNodesWithBadCountOrSizesKeepsState
+Tests/InterpolationTests.cpp:38: Failure
+Expected equality of these values:
+  t.size()
+    Which is: 0
+  s.xs.size()
+    Which is: 4
+
+Tests/InterpolationTests.cpp:38: Failure
+Expected equality of these values:
+  t.size()
+    Which is: 1
+  s.xs.size()
+    Which is: 4
+
+Tests/InterpolationTests.cpp:38: Failure
+Expected equality of these values:
+  t.size()
+    Which is: 3
+  s.xs.size()
+    Which is: 4
+
+[  FAILED  ] StrongGuarantee.ReplaceNodesWithBadCountOrSizesKeepsState (0 ms)
+[ RUN      ] StrongGuarantee.AddNodeFailureKeepsState
+[       OK ] StrongGuarantee.AddNodeFailureKeepsState (0 ms)
+[ RUN      ] StrongGuarantee.AddNodeOverCapacityKeepsState
+[       OK ] StrongGuarantee.AddNodeOverCapacityKeepsState (0 ms)
+[ RUN      ] StrongGuarantee.SetNodeValueFailureKeepsState
+[       OK ] StrongGuarantee.SetNodeValueFailureKeepsState (0 ms)
+[ RUN      ] StrongGuarantee.BatchInterpolateKeepsOutputBufferOnFailure
+[       OK ] StrongGuarantee.BatchInterpolateKeepsOutputBufferOnFailure (0 ms)
+[----------] 7 tests from StrongGuarantee (0 ms total)
+
+[----------] 1 test from StackUnwinding
+[ RUN      ] StackUnwinding.DestructorsRunInReverseOrderAndTypeIsPreserved
+[       OK ] StackUnwinding.DestructorsRunInReverseOrderAndTypeIsPreserved (0 ms)
+[----------] 1 test from StackUnwinding (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 41 tests from 8 test suites ran. (1 ms total)
+[  PASSED  ] 38 tests.
+[  FAILED  ] 3 tests, listed below:
+[  FAILED  ] StrongGuarantee.ReplaceNodesWithDuplicateKeepsState
+[  FAILED  ] StrongGuarantee.ReplaceNodesWithNaNKeepsState
+[  FAILED  ] StrongGuarantee.ReplaceNodesWithBadCountOrSizesKeepsState
+
+ 3 FAILED TESTS

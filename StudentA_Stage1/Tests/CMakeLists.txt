@@ -1,0 +1,5 @@
+add_executable(InterpolationTests InterpolationTests.cpp)
+target_link_libraries(InterpolationTests PRIVATE InterpolationStatic GTest::gtest_main)
+
+include(GoogleTest)
+gtest_discover_tests(InterpolationTests)

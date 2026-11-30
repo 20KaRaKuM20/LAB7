@@ -1,0 +1,12 @@
+
+93% tests passed, 3 tests failed out of 41
+
+Total Test time (real) =   0.12 sec
+
+The following tests FAILED:
+	 34 - StrongGuarantee.ReplaceNodesWithDuplicateKeepsState (Failed)
+	 35 - StrongGuarantee.ReplaceNodesWithNaNKeepsState (Failed)
+	 36 - StrongGuarantee.ReplaceNodesWithBadCountOrSizesKeepsState (Failed)
+Errors while running CTest
+Output from these tests are in: build-fault/Testing/Temporary/LastTest.log
+Use "--rerun-failed --output-on-failure" to re-run the failed cases verbosely.

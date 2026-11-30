@@ -1,0 +1,72 @@
+=== 1. Normal operation ===
+  nodes (4): (0, 0) (1, 1) (2, 4) (3, 9)
+  x = 1.5 exact = 2.25
+  Lagrange = 2.25 error = 0
+  Linear   = 2.5 error = 0.25
+  batch Lagrange: 0.25 2.25 6.25
+
+=== 2. Error scenarios ===
+
+--- 1) empty node set ---
+  [std::invalid_argument] Node set is empty
+
+--- 2) duplicate abscissas ---
+  [DuplicateAbscissaException] Duplicate abscissa x = 1.000000 at indices 1 and 2
+    indices=1,2 x=1
+
+--- 3) NaN in node ys ---
+  [InvalidNodeValueException] Invalid node value: ys[1] = nan (must be finite)
+    parameter=ys index=1 value=nan
+
+--- 3b) Inf in node xs ---
+  [InvalidNodeValueException] Invalid node value: xs[1] = inf (must be finite)
+    parameter=xs index=1 value=inf
+
+--- 4) extrapolation with linear mode ---
+  [std::out_of_range] Point x = 10.000000 is outside [0.000000, 3.000000]: linear interpolation does not support extrapolation
+
+--- 5) invalid node count (1 node) ---
+  [NodeCountException] Invalid node count for InterpolationTask: 1 (allowed range [2, 1000])
+    actual=1 allowed=[2, 1000]
+
+--- 5b) xs/ys size mismatch ---
+  [std::invalid_argument] xs and ys must have the same size (3 vs 2)
+
+--- 6) NaN query point ---
+  [std::domain_error] Query point x must be finite, got nan
+
+--- 7) result overflow ---
+  [std::overflow_error] Lagrange interpolation: result is not a finite number (overflow)
+
+--- 8) node index out of range ---
+  [std::out_of_range] Node index 42 is out of range [0, 4)
+
+--- 9) invalid mode in C-style API ---
+  [std::invalid_argument] Unknown interpolation mode: 7
+
+=== 3. Stack unwinding (3-level call chain) ===
+[ENTER] main_try_block
+[ENTER] level1_report
+[ENTER] level2_process
+[ENTER] level2_try_block
+[ENTER] level3_evaluate
+  level3: evaluating linear interpolation at x = 5
+[EXIT ] level3_evaluate
+[EXIT ] level2_try_block
+  [LOG level2] caught: Point x = 5.000000 is outside [0.000000, 3.000000]: linear interpolation does not support extrapolation
+  [LOG level2] nodes range = [0, 3], rethrowing...
+[EXIT ] level2_process
+[EXIT ] level1_report
+[EXIT ] main_try_block
+  [MAIN] caught std::out_of_range: Point x = 5.000000 is outside [0.000000, 3.000000]: linear interpolation does not support extrapolation
+  Program continues normally.
+
+=== 4. Strong guarantee: replaceNodes ===
+Before:
+  nodes (4): (0, 0) (1, 1) (2, 4) (3, 9)
+  [DuplicateAbscissaException] Duplicate abscissa x = 1.000000 at indices 1 and 4
+After failed replaceNodes:
+  nodes (4): (0, 0) (1, 1) (2, 4) (3, 9)
+  invariants hold: true
+After successful replaceNodes (input unsorted, stored sorted):
+  nodes (3): (1, 1) (2, 4) (3, 9)

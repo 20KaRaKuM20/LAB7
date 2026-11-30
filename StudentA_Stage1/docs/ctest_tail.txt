@@ -1,0 +1,6 @@
+      Start 41: StackUnwinding.DestructorsRunInReverseOrderAndTypeIsPreserved
+41/41 Test #41: StackUnwinding.DestructorsRunInReverseOrderAndTypeIsPreserved .....   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 41
+
+Total Test time (real) =   0.10 sec

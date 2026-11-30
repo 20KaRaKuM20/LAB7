@@ -1,0 +1,15 @@
+[ENTER] main_try_block
+[ENTER] level1_report
+[ENTER] level2_process
+[ENTER] level2_try_block
+[ENTER] level3_evaluate
+  level3: evaluating linear interpolation at x = 5
+[EXIT ] level3_evaluate
+[EXIT ] level2_try_block
+  [LOG level2] caught: Point x = 5.000000 is outside [0.000000, 3.000000]: linear interpolation does not support extrapolation
+  [LOG level2] nodes range = [0, 3], rethrowing...
+[EXIT ] level2_process
+[EXIT ] level1_report
+[EXIT ] main_try_block
+  [MAIN] caught std::out_of_range: Point x = 5.000000 is outside [0.000000, 3.000000]: linear interpolation does not support extrapolation
+  Program continues normally.
